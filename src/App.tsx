@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { supabase, uploadMediaFile } from "./lib/supabase";
+import { SplitWordTitle, AnimatedCard } from "./animations";
 
 type Role = "vendor" | "farmer" | "owner";
 type PublicRole = "vendor" | "farmer";
@@ -417,12 +418,12 @@ function MobileResponsiveStyles() {
         text-align: left;
         cursor: pointer;
         transition: all 0.2s ease;
+        width: 100%;
       }
 
       .store-mini-card:hover {
         border-color: #2d5233;
         background: #f2f8f1;
-        transform: translateY(-1px);
       }
 
       .seller-products-section {
@@ -1049,11 +1050,7 @@ function VolumeMatcher({
       </button>
       <div className="volume-intro">
         <Badge tone="sage">TEKNOLOGI AGREGASI TEMUTANI</Badge>
-        <h2>
-          Satu pesanan besar.
-          <br />
-          <em>Banyak panen lokal.</em>
-        </h2>
+        <SplitWordTitle text="Satu pesanan besar. Banyak panen lokal." />
         <p>Kami mencocokkan target volume bisnis Anda dengan stok beberapa petani terverifikasi.</p>
         <div className="volume-input">
           <label>Target kebutuhan</label>
@@ -1187,7 +1184,7 @@ function StoreDirectoryByCommodity({
       <div className="section-heading">
         <div>
           <span className="eyebrow">DIREKTORI TOKO PETANI PER KOMODITAS</span>
-          <h2>Cari Toko Petani &amp; Lihat Hasil Panennya</h2>
+          <SplitWordTitle text="Cari Toko Petani & Lihat Hasil Panennya" />
           <p>
             Pilih komoditas atau ketik nama toko. Klik toko untuk melihat profil, penilaian, dan
             seluruh komoditas yang diunggahnya.
@@ -1234,44 +1231,45 @@ function StoreDirectoryByCommodity({
                   </div>
                 </div>
                 <div className="store-commodity-list">
-                  {stores.map((account) => {
+                  {stores.map((account, idx) => {
                     const storeItemsCount = products.filter((p) => p.farmer === account.name).length;
                     return (
-                      <button
-                        key={`${comm}-${account.name}`}
-                        className="store-mini-card"
-                        onClick={() => onOpenStore(account)}
-                      >
-                        <span className="account-preview-avatar">
-                          {account.name
-                            .split(" ")
-                            .map((part) => part[0])
-                            .join("")
-                            .slice(0, 2)}
-                        </span>
-                        <div style={{ flex: 1 }}>
-                          <b style={{ display: "block", fontSize: 14, color: "#223322" }}>
-                            {account.name}
-                          </b>
-                          <small style={{ display: "block", color: "#5e6a5e", fontSize: 12 }}>
-                            {account.location}
-                          </small>
-                          <div
-                            style={{
-                              display: "flex",
-                              gap: 10,
-                              marginTop: 4,
-                              fontSize: 12,
-                              fontWeight: 700,
-                              color: "#2d5233",
-                            }}
-                          >
-                            <span>★ {account.rating}</span>
-                            <span>· {storeItemsCount} komoditas diupload</span>
+                      <AnimatedCard key={`${comm}-${account.name}`} index={idx}>
+                        <button
+                          className="store-mini-card"
+                          onClick={() => onOpenStore(account)}
+                        >
+                          <span className="account-preview-avatar">
+                            {account.name
+                              .split(" ")
+                              .map((part) => part[0])
+                              .join("")
+                              .slice(0, 2)}
+                          </span>
+                          <div style={{ flex: 1 }}>
+                            <b style={{ display: "block", fontSize: 14, color: "#223322" }}>
+                              {account.name}
+                            </b>
+                            <small style={{ display: "block", color: "#5e6a5e", fontSize: 12 }}>
+                              {account.location}
+                            </small>
+                            <div
+                              style={{
+                                display: "flex",
+                                gap: 10,
+                                marginTop: 4,
+                                fontSize: 12,
+                                fontWeight: 700,
+                                color: "#2d5233",
+                              }}
+                            >
+                              <span>★ {account.rating}</span>
+                              <span>· {storeItemsCount} komoditas diupload</span>
+                            </div>
                           </div>
-                        </div>
-                        <Icon name="arrow" size={16} />
-                      </button>
+                          <Icon name="arrow" size={16} />
+                        </button>
+                      </AnimatedCard>
                     );
                   })}
                 </div>
@@ -1313,7 +1311,7 @@ function SavedHarvestsPage({
     <main className="sub-page section-shell">
       <div className="page-title">
         <Badge tone="red">♥ PANEN YANG DISUKAI / DISIMPAN</Badge>
-        <h1>Daftar Panen Favorit Anda</h1>
+        <SplitWordTitle as="h1" text="Daftar Panen Favorit Anda" />
         <p>
           Semua komoditas yang Anda tandai dengan simbol hati tersimpan di sini agar mudah dipantau
           harganya dan dipesan kapan saja.
@@ -1349,17 +1347,18 @@ function SavedHarvestsPage({
             ))}
           </div>
           <div className="product-grid">
-            {displayed.map((p) => (
-              <ProductCard
-                key={p.id}
-                p={p}
-                onSelectDetail={onSelectDetail}
-                onSeller={onSeller}
-                priorityActive={false}
-                prioritySeconds={0}
-                isSaved={true}
-                onToggleSave={onToggleSave}
-              />
+            {displayed.map((p, idx) => (
+              <AnimatedCard key={p.id} index={idx}>
+                <ProductCard
+                  p={p}
+                  onSelectDetail={onSelectDetail}
+                  onSeller={onSeller}
+                  priorityActive={false}
+                  prioritySeconds={0}
+                  isSaved={true}
+                  onToggleSave={onToggleSave}
+                />
+              </AnimatedCard>
             ))}
           </div>
         </>
@@ -1638,7 +1637,7 @@ function VendorView({
           <div className="section-heading">
             <div>
               <span className="eyebrow">PANEN PILIHAN TERBAIK</span>
-              <h2>Komoditas segar dari tanah Batak</h2>
+              <SplitWordTitle text="Komoditas segar dari tanah Batak" />
               <p>
                 Tekan simbol hati (♡) untuk menyimpan panen ke daftar favorit Anda, atau klik nama
                 toko untuk melihat seluruh komoditasnya.
@@ -1666,17 +1665,18 @@ function VendorView({
             </div>
           ) : (
             <div className="product-grid">
-              {filtered.map((p) => (
-                <ProductCard
-                  key={p.id}
-                  p={p}
-                  onSelectDetail={openProductDetail}
-                  onSeller={(product) => openSeller(sellerFromProduct(product))}
-                  priorityActive={priorityActive}
-                  prioritySeconds={prioritySeconds}
-                  isSaved={savedIds.includes(p.id)}
-                  onToggleSave={onToggleSave}
-                />
+              {filtered.map((p, idx) => (
+                <AnimatedCard key={p.id} index={idx}>
+                  <ProductCard
+                    p={p}
+                    onSelectDetail={openProductDetail}
+                    onSeller={(product) => openSeller(sellerFromProduct(product))}
+                    priorityActive={priorityActive}
+                    prioritySeconds={prioritySeconds}
+                    isSaved={savedIds.includes(p.id)}
+                    onToggleSave={onToggleSave}
+                  />
+                </AnimatedCard>
               ))}
             </div>
           )}
@@ -1691,11 +1691,7 @@ function DetailsPage() {
     <main className="sub-page section-shell">
       <div className="page-title">
         <Badge tone="red">KENALI TEMUTANI</Badge>
-        <h1>
-          Jalur dagang yang lebih adil,
-          <br />
-          dari huta ke bisnis Anda.
-        </h1>
+        <SplitWordTitle as="h1" text="Jalur dagang yang lebih adil, dari huta ke bisnis Anda." />
         <p>
           TemuTani mempersingkat rantai pasok pertanian Toba–Samosir tanpa menghilangkan kedekatan
           antar manusianya.
@@ -1705,7 +1701,7 @@ function DetailsPage() {
         <img src={farmerPhoto} alt="Petani TemuTani" />
         <div>
           <span className="eyebrow">CARA KAMI BEKERJA</span>
-          <h2>Petani tumbuh. Vendor tenang. Panen terserap.</h2>
+          <SplitWordTitle text="Petani tumbuh. Vendor tenang. Panen terserap." />
           {[
             "Satu akun terverifikasi sesuai peran (Vendor B2B atau Toko Petani)",
             "Pencocokan volume lintas kelompok tani & negosiasi kontrak B2B",
@@ -1739,7 +1735,7 @@ function Notifications({
     <main className="sub-page narrow section-shell">
       <div className="page-title">
         <Badge tone="amber">{totalNotif} PEMBARUAN</Badge>
-        <h1>Notifikasi</h1>
+        <SplitWordTitle as="h1" text="Notifikasi" />
         <p>Perkembangan transaksi, status langganan Pro, dan aktivitas akun Anda.</p>
       </div>
       <div className="notification-list">
@@ -1824,7 +1820,7 @@ function MyOrders({
     <main className="sub-page section-shell">
       <div className="page-title">
         <Badge tone="sage">PESANAN &amp; NEGOSIASI SAYA</Badge>
-        <h1>Pengantaran, bukti timbang &amp; riwayat</h1>
+        <SplitWordTitle as="h1" text="Pengantaran, bukti timbang & riwayat" />
         <p>Cek status pengiriman, unggah bukti timbang terima barang, dan pantau penawaran kontrak.</p>
       </div>
       <div className="order-tabs">
@@ -1927,7 +1923,7 @@ function MyOrders({
           <div className="section-heading">
             <div>
               <span className="eyebrow">NEGOSIASI HARGA &amp; KONTRAK (RFQ)</span>
-              <h2>Daftar Penawaran Partai Besar</h2>
+              <SplitWordTitle text="Daftar Penawaran Partai Besar" />
             </div>
           </div>
           <div className="my-orders">
@@ -2251,7 +2247,7 @@ function FarmerView({
           <div className="form-title">
             <span>01</span>
             <div>
-              <h2>Publikasikan panen baru ke toko</h2>
+              <SplitWordTitle text="Publikasikan panen baru ke toko" />
               <p>Unggah foto hasil panen asli dan isi detail kualitas agar cepat diminati vendor.</p>
             </div>
           </div>
@@ -2438,7 +2434,7 @@ function FarmerView({
             <div className="form-title">
               <span>01</span>
               <div>
-                <h2>Penawaran Kontrak &amp; Harga Partai Besar (RFQ)</h2>
+                <SplitWordTitle text="Penawaran Kontrak & Harga Partai Besar (RFQ)" />
                 <p>Vendor mengajukan pembelian rutin. Anda bebas menyetujui atau menolak.</p>
               </div>
             </div>
@@ -2516,7 +2512,7 @@ function FarmerView({
           <div className="section-heading">
             <div>
               <span className="eyebrow">ETALASE TOKO PETANI</span>
-              <h2>Komoditas yang sedang tayang di toko Anda</h2>
+              <SplitWordTitle text="Komoditas yang sedang tayang di toko Anda" />
             </div>
             <button className="btn-primary small" onClick={() => setFarmerTab("upload")}>
               + Tambah Panen
@@ -2535,32 +2531,34 @@ function FarmerView({
             </div>
           ) : (
             <div className="product-grid">
-              {myProducts.map((p) => (
-                <article key={p.id} className="product-card">
-                  <div className="product-image">
-                    <img src={p.image} alt={p.name} loading="lazy" />
-                    <div className="image-badges">
-                      <Badge tone="green">
-                        {isFarmerPro ? "Prioritas PRO ⭐" : "Tayang Aktif"}
-                      </Badge>
-                    </div>
-                  </div>
-                  <div className="product-content">
-                    <div className="product-kicker">{p.name}</div>
-                    <h3>{p.variant}</h3>
-                    <div className="stock-line">
-                      <span>Sisa stok</span>
-                      <b>{fmt(p.stock)} kg</b>
-                    </div>
-                    <div className="price-row">
-                      <div>
-                        <span>Harga Anda</span>
-                        <strong>{rupiah(p.price)}</strong>
-                        <small>/kg</small>
+              {myProducts.map((p, idx) => (
+                <AnimatedCard key={p.id} index={idx}>
+                  <article className="product-card">
+                    <div className="product-image">
+                      <img src={p.image} alt={p.name} loading="lazy" />
+                      <div className="image-badges">
+                        <Badge tone="green">
+                          {isFarmerPro ? "Prioritas PRO ⭐" : "Tayang Aktif"}
+                        </Badge>
                       </div>
                     </div>
-                  </div>
-                </article>
+                    <div className="product-content">
+                      <div className="product-kicker">{p.name}</div>
+                      <h3>{p.variant}</h3>
+                      <div className="stock-line">
+                        <span>Sisa stok</span>
+                        <b>{fmt(p.stock)} kg</b>
+                      </div>
+                      <div className="price-row">
+                        <div>
+                          <span>Harga Anda</span>
+                          <strong>{rupiah(p.price)}</strong>
+                          <small>/kg</small>
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </AnimatedCard>
               ))}
             </div>
           )}
@@ -2603,14 +2601,16 @@ function OwnerView({
       </div>
       <div className="kpi-grid">
         {kpis.map((k, i) => (
-          <article key={String(k[0])}>
-            <div className={`kpi-icon kpi-${i}`}>
-              <Icon name={i === 0 ? "card" : i === 1 ? "star" : i === 2 ? "map" : "shield"} />
-            </div>
-            <span>{k[0]}</span>
-            <strong>{i < 2 ? rupiah(Number(k[1])) : fmt(Number(k[1]))}</strong>
-            <p>{k[2]}</p>
-          </article>
+          <AnimatedCard key={String(k[0])} index={i}>
+            <article>
+              <div className={`kpi-icon kpi-${i}`}>
+                <Icon name={i === 0 ? "card" : i === 1 ? "star" : i === 2 ? "map" : "shield"} />
+              </div>
+              <span>{k[0]}</span>
+              <strong>{i < 2 ? rupiah(Number(k[1])) : fmt(Number(k[1]))}</strong>
+              <p>{k[2]}</p>
+            </article>
+          </AnimatedCard>
         ))}
       </div>
     </main>
@@ -3047,7 +3047,7 @@ function InfoPage({ page, back }: { page: InfoPageKey; back: () => void }) {
       <main className="info-content section-shell">
         <div className="info-hero">
           <span className="eyebrow">{content.eyebrow}</span>
-          <h1>{content.title}</h1>
+          <SplitWordTitle as="h1" text={content.title} />
           <p>{content.intro}</p>
         </div>
         <div className="info-sections">
@@ -3476,7 +3476,7 @@ function AppModals({
               </div>
 
               <small style={{ display: "block", color: "#334155", fontSize: 12, lineHeight: 1.45 }}>
-                * Transfer tepat hingga 3 digit terakhir (<b>{rupiah(exactTotal)}</b>) dari
+                • Transfer tepat hingga 3 digit terakhir (<b>{rupiah(exactTotal)}</b>) dari
                 bank/e-wallet apa saja ke <b>{proTargetWallet} {ADMIN_EWALLET_NUMBER}</b> agar akun
                 langsung ter-upgrade otomatis.
               </small>
